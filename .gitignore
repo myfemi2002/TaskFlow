@@ -1,0 +1,16 @@
+bin/
+obj/
+
+.vs/
+.vscode/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+TestResults/
+*.nupkg
+
+appsettings.Local.json
+appsettings.*.local.json
