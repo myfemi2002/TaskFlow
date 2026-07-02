@@ -1,0 +1,55 @@
+@model TaskFlow.Web.Models.AppPageViewModel
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<section class="page-hero" data-api-base-url="@Model.ApiBaseUrl" data-page="@Model.PageName">
+    <div>
+        <span class="eyebrow">Project Space</span>
+        <h1>@Model.PageTitle</h1>
+        <p class="hero-text">@Model.PageDescription</p>
+    </div>
+    <div class="hero-actions">
+        <button class="primary-action" id="load-projects" type="button">Load Projects</button>
+    </div>
+</section>
+
+<section class="page-grid two-one">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Create Project</h2>
+            <p>Uses <code>POST /api/projects</code> with the stored JWT token.</p>
+        </div>
+        <form id="project-form" class="stack-form">
+            <label>
+                <span>Name</span>
+                <input id="project-name" name="projectName" type="text" placeholder="TaskFlow Expansion" required />
+            </label>
+            <label>
+                <span>Description</span>
+                <textarea id="project-description" name="projectDescription" rows="4" placeholder="Describe the project goals."></textarea>
+            </label>
+            <button type="submit" class="primary-action">Create Project</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Session Reminder</h2>
+            <p>Projects page uses the same browser-stored token from the Dashboard login.</p>
+        </div>
+        <div id="projects-session-summary" class="empty-state">Login from Dashboard first if this is a fresh browser tab.</div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Project Catalog</h2>
+        <p>Current items from <code>GET /api/projects</code>.</p>
+    </div>
+    <div id="projects-list" class="resource-list empty-state">No projects loaded yet.</div>
+</section>
+
+<section class="feedback-strip">
+    <div id="message-box" class="message-box">Projects page ready. Load projects or create a new one.</div>
+</section>

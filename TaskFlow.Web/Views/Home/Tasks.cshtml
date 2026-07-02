@@ -1,0 +1,91 @@
+@model TaskFlow.Web.Models.AppPageViewModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<section class="page-hero" data-api-base-url="@Model.ApiBaseUrl" data-page="@Model.PageName">
+    <div>
+        <span class="eyebrow">Task Board</span>
+        <h1>@Model.PageTitle</h1>
+        <p class="hero-text">@Model.PageDescription</p>
+    </div>
+    <div class="hero-actions">
+        <button class="primary-action" id="load-tasks" type="button">Load Tasks</button>
+        <button class="secondary-action" id="load-my-tasks" type="button">Get My Tasks</button>
+    </div>
+</section>
+
+<section class="page-grid two-one">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Create Task</h2>
+            <p>Uses the API task module you already built.</p>
+        </div>
+        <form id="task-form" class="stack-form">
+            <label>
+                <span>Title</span>
+                <input id="task-title" type="text" placeholder="Prepare sprint review" required />
+            </label>
+            <label>
+                <span>Description</span>
+                <textarea id="task-description" rows="4" placeholder="Add any supporting notes."></textarea>
+            </label>
+            <label>
+                <span>Project</span>
+                <select id="task-project-id" required>
+                    <option value="">Select a project</option>
+                </select>
+            </label>
+            <div class="inline-fields">
+                <label>
+                    <span>Status</span>
+                    <select id="task-status">
+                        <option>Todo</option>
+                        <option>InProgress</option>
+                        <option>Review</option>
+                        <option>Done</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Priority</span>
+                    <select id="task-priority">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                    </select>
+                </label>
+            </div>
+            <label>
+                <span>Due Date</span>
+                <input id="task-due-date" type="date" />
+            </label>
+            <button type="submit" class="primary-action">Create Task</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Filter</h2>
+            <p>Load all tasks or narrow to one project.</p>
+        </div>
+        <label class="filter-label">
+            <span>Project Filter</span>
+            <select id="task-project-filter">
+                <option value="">All projects</option>
+            </select>
+        </label>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Task Results</h2>
+        <p>Lists data from <code>GET /api/tasks</code> and related task endpoints.</p>
+    </div>
+    <div id="tasks-list" class="resource-list empty-state">No tasks loaded yet.</div>
+</section>
+
+<section class="feedback-strip">
+    <div id="message-box" class="message-box">Tasks page ready. Load tasks, filter them, or create a new one.</div>
+</section>

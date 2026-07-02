@@ -1,0 +1,68 @@
+@model TaskFlow.Web.Models.AppPageViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="page-hero" data-api-base-url="@Model.ApiBaseUrl" data-page="@Model.PageName">
+    <div>
+        <span class="eyebrow">TaskFlow Dashboard</span>
+        <h1>@Model.PageTitle</h1>
+        <p class="hero-text">@Model.PageDescription</p>
+    </div>
+    <div class="hero-actions">
+        <button class="primary-action" id="load-dashboard" type="button">Refresh Metrics</button>
+        <a class="secondary-action" href="@($"{Model.ApiBaseUrl}/swagger")" target="_blank" rel="noreferrer">Open Swagger</a>
+    </div>
+</section>
+
+<section class="page-grid">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Session</h2>
+            <p>Use the seeded development user to unlock API requests from the frontend.</p>
+        </div>
+        <form id="login-form" class="stack-form">
+            <label>
+                <span>Email</span>
+                <input id="email" name="email" type="email" value="admin@taskflow.local" required />
+            </label>
+            <label>
+                <span>Password</span>
+                <input id="password" name="password" type="password" value="Password123!" required />
+            </label>
+            <button type="submit" class="primary-action">Login</button>
+        </form>
+        <div id="session-summary" class="empty-state">No active session yet.</div>
+        <textarea id="token-box" readonly placeholder="JWT token appears here after login."></textarea>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Seeded Accounts</h2>
+            <p>Quick credentials for backend and Swagger testing.</p>
+        </div>
+        <ul class="feature-list compact-list">
+            <li><strong>Admin:</strong> admin@taskflow.local / Password123!</li>
+            <li><strong>Manager:</strong> manager@taskflow.local / Password123!</li>
+            <li><strong>Employee:</strong> employee@taskflow.local / Password123!</li>
+        </ul>
+    </article>
+ </section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>System Metrics</h2>
+        <p>Aggregated data from <code>/api/dashboard</code>.</p>
+    </div>
+    <div class="metrics-grid wide-metrics">
+        <div class="metric"><span>Total Projects</span><strong id="total-projects">-</strong></div>
+        <div class="metric"><span>Total Tasks</span><strong id="total-tasks">-</strong></div>
+        <div class="metric"><span>Pending Tasks</span><strong id="pending-tasks">-</strong></div>
+        <div class="metric"><span>Completed Tasks</span><strong id="completed-tasks">-</strong></div>
+        <div class="metric"><span>Overdue Tasks</span><strong id="overdue-tasks">-</strong></div>
+    </div>
+</section>
+
+<section class="feedback-strip">
+    <div id="message-box" class="message-box">Dashboard ready. Log in and load metrics.</div>
+</section>

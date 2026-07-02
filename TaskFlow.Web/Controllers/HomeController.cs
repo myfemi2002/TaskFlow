@@ -8,14 +8,44 @@ public class HomeController(IConfiguration configuration) : Controller
 {
     private readonly IConfiguration _configuration = configuration;
 
+    private AppPageViewModel BuildPageModel(string pageTitle, string pageName, string pageDescription)
+    {
+        return new AppPageViewModel
+        {
+            ApiBaseUrl = _configuration["ApiSettings:BaseUrl"] ?? "http://localhost:5167",
+            PageTitle = pageTitle,
+            PageName = pageName,
+            PageDescription = pageDescription
+        };
+    }
+
     public IActionResult Index()
     {
-        var model = new HomeViewModel
-        {
-            ApiBaseUrl = _configuration["ApiSettings:BaseUrl"] ?? "http://localhost:5167"
-        };
+        return RedirectToAction(nameof(Dashboard));
+    }
 
-        return View(model);
+    public IActionResult Dashboard()
+    {
+        return View(BuildPageModel(
+            "Dashboard",
+            "dashboard",
+            "Live project and task totals from the TaskFlow API."));
+    }
+
+    public IActionResult Projects()
+    {
+        return View(BuildPageModel(
+            "Projects",
+            "projects",
+            "Create projects and review the current project catalog from the API."));
+    }
+
+    public IActionResult Tasks()
+    {
+        return View(BuildPageModel(
+            "Tasks",
+            "tasks",
+            "Create tasks, filter by project, and review assigned work."));
     }
 
     public IActionResult Privacy()
